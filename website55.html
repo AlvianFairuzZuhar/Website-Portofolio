@@ -1,0 +1,819 @@
+
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alvian Fairuz Zuhar | Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #0a0f1c;
+            --text-main: #e0e6ed;
+            --text-muted: #94a3b8;
+            --accent: #64ffda;
+            --accent-glow: rgba(100, 255, 218, 0.15);
+            --glass-bg: rgba(10, 15, 28, 0.85);
+            --card-bg: rgba(23, 33, 52, 0.4);
+            --border-radius: 8px;
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --transition-speed: 0.4s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* --- PARTICLE CONTAINER --- */
+        #particle-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background-color: var(--text-main);
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 1s ease;
+            will-change: transform, opacity;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 60px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            opacity: 0.9;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding-bottom: 5px;
+            position: relative;
+            transition: color var(--transition-speed);
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--text-main);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 1px;
+            background-color: var(--accent);
+            transition: width var(--transition-speed) ease;
+            box-shadow: 0 0 8px var(--accent);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* --- LAYOUT UTILITIES --- */
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 100px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 400;
+            opacity: 0.8;
+            text-align: center;
+        }
+
+        /* --- HOME --- */
+        #home {
+            text-align: center;
+        }
+
+        .avatar-container {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 2rem;
+            position: relative;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(100,255,218,0.1));
+            box-shadow: 0 0 30px rgba(100, 255, 218, 0.1);
+            animation: floatAvatar 6s ease-in-out infinite;
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: #1a2332;
+        }
+
+        @keyframes floatAvatar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-desc {
+            max-width: 700px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin: 0 auto;
+        }
+
+        /* --- ABOUT --- */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-muted);
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            border-radius: var(--border-radius);
+            transition: all 0.3s ease;
+            font-family: var(--font-main);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(100, 255, 218, 0.05);
+        }
+
+        .tab-content {
+            display: none;
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255,255,255,0.03);
+            width: 100%;
+            max-width: 800px;
+            animation: fadeInSlide 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            backdrop-filter: blur(5px);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeInSlide {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .info-item h3 {
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .info-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .timeline-item {
+            border-left: 1px solid rgba(100, 255, 218, 0.2);
+            padding-left: 1.5rem;
+            padding-bottom: 2rem;
+            position: relative;
+        }
+
+        .timeline-item:last-child { border-left: none; }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -5px;
+            top: 5px;
+            width: 9px;
+            height: 9px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        .timeline-year {
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            display: block;
+            text-transform: uppercase;
+        }
+
+        /* --- SKILLS --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .skill-name {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+        }
+
+        .skill-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* --- PROJECTS --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            width: 100%;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+            border-color: rgba(100, 255, 218, 0.2);
+        }
+
+        .project-media {
+            width: 100%;
+            height: 200px;
+            background-color: #1a2332;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-media img, .project-media video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+            transition: opacity 0.3s ease, transform 0.5s ease;
+        }
+
+        .project-card:hover .project-media img, 
+        .project-card:hover .project-media video {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-details {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .project-meta {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.8rem;
+            color: var(--accent);
+        }
+
+        /* --- CONTACT --- */
+        .contact-container {
+            text-align: center;
+            background: linear-gradient(180deg, rgba(10,15,28,0) 0%, rgba(100,255,218,0.03) 100%);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .contact-item {
+            margin: 1.5rem 0;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+            text-decoration: none;
+            display: block;
+        }
+
+        .contact-item:hover {
+            color: var(--accent);
+            text-shadow: 0 0 10px rgba(100, 255, 218, 0.2);
+        }
+
+        .contact-label {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.3rem;
+            color: var(--text-main);
+            opacity: 0.5;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .nav-menu { gap: 1rem; }
+            .nav-link { font-size: 0.75rem; }
+            .tab-content { padding: 1.5rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .avatar-container, .project-card, .particle {
+                animation: none !important;
+                transition: none !important;
+            }
+            html { scroll-behavior: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PARTICLE SYSTEM -->
+    <div id="particle-container"></div>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <ul class="nav-menu">
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HOME SECTION -->
+    <header id="home">
+        <div class="avatar-container">
+            <img src="e:\portofolio\profil vianfairuz.jpeg" alt="Alvian Fairuz Zuhar" class="avatar">
+        </div>
+        <h1>Alvian Fairuz Zuhar</h1>
+        <p class="hero-desc">
+            Saya Alvian Fairuz Zuhar, siswa Information Technology (XII ITCP) yang melihat teknologi sebagai medium bercerita. Saya merancang antarmuka dan pengalaman digital secara tenang, presisi, dan berorientasi masa depan, dengan mengedepankan kemudahan penggunaan teknologi, pengembangan solusi digital yang efektif, serta penyajian visual yang jelas, terstruktur, dan bernilai estetis melalui pendekatan UX dan sensitivitas visual dunia cinematography.
+        </p>
+    </header>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <h2 class="section-title">About</h2>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('identity')">Identity</button>
+            <button class="tab-btn" onclick="openTab('experience')">Experience</button>
+            <button class="tab-btn" onclick="openTab('education')">Education</button>
+        </div>
+
+        <div id="identity" class="tab-content active">
+            <div class="info-grid">
+                <div class="info-item">
+                    <h3>Nama</h3>
+                    <p>Alvian Fairuz Zuhar</p>
+                </div>
+                <div class="info-item">
+                    <h3>Kelas</h3>
+                    <p>XII ITCP</p>
+                </div>
+                <div class="info-item">
+                    <h3>Sekolah</h3>
+                    <p>MA Muhammadiyah 1 Karangasem Paciran</p>
+                </div>
+                <div class="info-item">
+                    <h3>Alamat</h3>
+                    <p>Jl. Mbohol RT 04 / RW 03, Jetak, Paciran, Lamongan</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="experience" class="tab-content">
+            <div class="timeline-item">
+                <span class="timeline-year">2025</span>
+                <h3>IT Exam — Universitas Muhammadiyah Malang</h3>
+                <p>D1 Pendidikan Matematika dan Komputasi</p>
+                <p style="margin-top: 0.5rem; font-style: italic; color: var(--accent);">Logika sistem, struktur berpikir, problem solving.</p>
+            </div>
+        </div>
+
+        <div id="education" class="tab-content">
+            <div class="timeline-item">
+                <span class="timeline-year">Sekolah Dasar</span>
+                <h3>MI Muhammadiyah 16 Karangasem Paciran</h3>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-year">Sekolah Menengah Pertama</span>
+                <h3>SMP Muhammadiyah 14 Karangasem Paciran</h3>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-year">Sekolah Menengah Atas</span>
+                <h3>MA Muhammadiyah 1 Karangasem Paciran</h3>
+                <p>Information Technology (XII ITCP)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-name">Web Development</div>
+                <div class="skill-desc">Membangun struktur digital yang kokoh dan dapat diakses.</div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-name">Editing</div>
+                <div class="skill-desc">Menyusun narasi visual dengan ritme yang tepat.</div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-name">Cinematography</div>
+                <div class="skill-desc">Menangkap momen dengan komposisi artistik.</div>
+            </div>
+        </div>
+        <p style="margin-top: 3rem; color: var(--text-muted); font-style: italic; max-width: 600px; text-align: center;">
+            Skill adalah alat untuk menyampaikan pengalaman secara jernih dan bermakna.
+        </p>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects">
+        <h2 class="section-title">Projects</h2>
+        <div class="projects-grid">
+            
+            <!-- Project 1 -->
+            <article class="project-card">
+                <div class="project-media">
+                    <img src="e:\portofolio\Discover the Power of Unity Game Development.jfif" alt="Unity Game Development">
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Unity Game Development</h3>
+                    <p class="project-details">
+                        Mengembangkan lingkungan interaktif untuk mensimulasikan skenario dunia nyata dalam bentuk permainan edukatif.
+                    </p>
+                    <div class="project-meta">
+                        Interactive • C# • 3D Environment
+                    </div>
+                </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article class="project-card">
+                <div class="project-media">
+                    <img src="e:\portofolio\How to Blink an LED With Arduino_ [For Beginners].jfif" alt="Arduino Automation">
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Arduino-based Automation System</h3>
+                    <p class="project-details">
+                        Merancang sistem otomasi yang efisien untuk mempermudah tugas-tugas sehari-hari melalui sensor dan aktuator.
+                    </p>
+                    <div class="project-meta">
+                        IoT • Hardware • C++
+                    </div>
+                </div>
+            </article>
+
+            <!-- Project 3 -->
+            <article class="project-card">
+                <div class="project-media">
+                    <img src="e:\portofolio\Screenshot (38).png" alt="Portfolio Website">
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Portfolio Website</h3>
+                    <p class="project-details">
+                        Representasi digital diri sendiri yang menonjolkan keahlian visual dan teknis dengan estetika modern.
+                    </p>
+                    <div class="project-meta">
+                        UI/UX • Front-End • Design
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-container">
+            <a href="tel:085856106605" class="contact-item">
+                <span class="contact-label">Phone</span>
+                085856106605
+            </a>
+            <a href="mailto:Vvian620@gmail.com" class="contact-item">
+                <span class="contact-label">Email</span>
+                Vvian620@gmail.com
+            </a>
+            <a href="https://vianfairuzz.my.id" target="_blank" class="contact-item">
+                <span class="contact-label">Website</span>
+                vianfairuzz.my.id
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Alvian Fairuz Zuhar — All Rights Reserved</p>
+    </footer>
+
+    <script>
+        // --- 1. NAVIGATION & SCROLL SPY ---
+        const sections = document.querySelectorAll('section, header');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - sectionHeight / 3)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // --- 2. TABS SYSTEM ---
+        function openTab(tabName) {
+            const contents = document.getElementsByClassName('tab-content');
+            const buttons = document.getElementsByClassName('tab-btn');
+
+            for (let content of contents) {
+                content.classList.remove('active');
+            }
+            for (let btn of buttons) {
+                btn.classList.remove('active');
+            }
+
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // --- 3. CINEMATIC PARTICLE SYSTEM ---
+        const particleContainer = document.getElementById('particle-container');
+        const particleCount = 50; // Lightweight count
+        const particles = [];
+        let mouseX = 0;
+        let mouseY = 0;
+
+        // Particle Class
+        class Particle {
+            constructor() {
+                this.element = document.createElement('div');
+                this.element.classList.add('particle');
+                this.reset();
+                particleContainer.appendChild(this.element);
+            }
+
+            reset() {
+                this.x = Math.random() * window.innerWidth;
+                this.y = Math.random() * window.innerHeight;
+                this.size = Math.random() * 3 + 2; // 2px to 5px
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.5;
+                this.opacity = Math.random() * 0.1; // Low opacity
+                this.element.style.width = `${this.size}px`;
+                this.element.style.height = `${this.size}px`;
+            }
+
+            update(section) {
+                // Logic based on active section
+                switch (section) {
+                    case 'home':
+                        // Floating light dust
+                        this.x += this.speedX;
+                        this.y += this.speedY;
+                        this.element.style.opacity = this.opacity;
+                        this.wrapPosition();
+                        break;
+
+                    case 'about':
+                        // Fewer particles, fade in/out slowly
+                        this.x += this.speedX * 0.2;
+                        this.y += this.speedY * 0.2;
+                        const fade = (Math.sin(Date.now() * 0.001) + 1) / 2 * 0.1;
+                        this.element.style.opacity = fade;
+                        this.wrapPosition();
+                        break;
+
+                    case 'skills':
+                        // Almost static, ambient
+                        this.element.style.opacity = 0.05;
+                        // Jitter slightly
+                        this.x += (Math.random() - 0.5) * 0.2;
+                        this.y += (Math.random() - 0.5) * 0.2;
+                        break;
+
+                    case 'projects':
+                        // Attraction to mouse / cards (simulated)
+                        const dx = mouseX - this.x;
+                        const dy = mouseY - this.y;
+                        const dist = Math.sqrt(dx*dx + dy*dy);
+                        
+                        if (dist < 300) {
+                            this.x += dx * 0.01;
+                            this.y += dy * 0.01;
+                            this.element.style.opacity = 0.2; // Slightly brighter
+                        } else {
+                            this.x += this.speedX * 0.5;
+                            this.y += this.speedY * 0.5;
+                            this.element.style.opacity = this.opacity;
+                        }
+                        this.wrapPosition();
+                        break;
+
+                    case 'contact':
+                        // Almost gone
+                        this.element.style.opacity = 0;
+                        break;
+                    
+                    default:
+                        this.element.style.opacity = 0;
+                }
+
+                this.element.style.transform = `translate(${this.x}px, ${this.y}px)`;
+            }
+
+            wrapPosition() {
+                if (this.x > window.innerWidth) this.x = 0;
+                if (this.x < 0) this.x = window.innerWidth;
+                if (this.y > window.innerHeight) this.y = 0;
+                if (this.y < 0) this.y = window.innerHeight;
+            }
+        }
+
+        // Initialize Particles
+        function initParticles() {
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        // Animation Loop
+        let currentSection = 'home';
+
+        function animate() {
+            // Determine current section for particle behavior
+            // We check scroll position manually to ensure accuracy independent of nav styling
+            let scrollPos = window.scrollY + window.innerHeight / 2;
+            
+            if (scrollPos < document.getElementById('about').offsetTop) {
+                currentSection = 'home';
+            } else if (scrollPos < document.getElementById('skills').offsetTop) {
+                currentSection = 'about';
+            } else if (scrollPos < document.getElementById('projects').offsetTop) {
+                currentSection = 'skills';
+            } else if (scrollPos < document.getElementById('contact').offsetTop) {
+                currentSection = 'projects';
+            } else {
+                currentSection = 'contact';
+            }
+
+            particles.forEach(p => p.update(currentSection));
+            requestAnimationFrame(animate);
+        }
+
+        // Mouse Tracker for Projects Interaction
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        // Start
+        initParticles();
+        animate();
+
+        // Resize Handler
+        window.addEventListener('resize', () => {
+            // Optional: re-distribute particles if needed, 
+            // but wrapPosition handles bounds automatically.
+        });
+
+    </script>
+</body>
+</html>
